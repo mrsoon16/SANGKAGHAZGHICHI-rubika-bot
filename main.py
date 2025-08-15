@@ -1,12 +1,13 @@
 import requests
 import random
+import os
 from flask import Flask, request
 
 # توکن ربات روبیکا
 TOKEN = "CBHEJ0JTUBAFTBHICISBLDIGNARFAXNJUWIHCJOCZHCYCWEUZBDLFROYSVJWIWMU"
 
 # لینک API روبیکا
-API_URL = f"https://api.rubika.ir/bot{TOKEN}"
+API_URL = f"https://api.rubika.ir/botCBHEJ0JTUBAFTBHICISBLDIGNARFAXNJUWIHCJOCZHCYCWEUZBDLFROYSVJWIWMU"
 
 # اپ Flask
 app = Flask(__name__)
@@ -83,4 +84,5 @@ def check_winner(user, bot):
 
 # اجرا روی Render یا لوکال
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=10000)
+    PORT = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=PORT)
